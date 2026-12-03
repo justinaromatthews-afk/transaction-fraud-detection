@@ -86,3 +86,8 @@ python -m unittest discover tests
   be assumed to hold on real banking data.
 - The fraud score is not a calibrated probability, since training weights the fraud class heavily.
 - This is a learning project that runs on a local development server.
+
+
+## Application Screenshot
+
+![image alt](https://github.com/justinaromatthews-afk/transaction-fraud-detection/blob/998cabc66a5c508a40f05fb58fc0b5025cde2520/transaction-fraud-detection%20screenshot.png)
