@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fraud Detection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Transaction Fraud Check</h1>
+    <p class="intro">Enter a transaction and the XGBoost model will score it.</p>
+
+    <div class="examples">
+      Try an example:
+      <button type="button" data-example="transfer">Account-emptying transfer</button>
+      <button type="button" data-example="payment">Ordinary payment</button>
+    </div>
+
+    <form id="form">
+      <label>Transaction type
+        <select name="type">
+          <option>CASH_IN</option><option>CASH_OUT</option><option>DEBIT</option>
+          <option>PAYMENT</option><option selected>TRANSFER</option>
+        </select>
+      </label>
+      <label>Step (hour of simulation)
+        <input name="step" type="number" min="1" step="1" required>
+      </label>
+      <label class="wide">Amount
+        <input name="amount" type="number" min="0" step="any" required>
+      </label>
+      <label>Sender balance before
+        <input name="oldbalanceOrg" type="number" min="0" step="any" required>
+      </label>
+      <label>Sender balance after
+        <input name="newbalanceOrig" type="number" min="0" step="any" required>
+      </label>
+      <label>Receiver balance before
+        <input name="oldbalanceDest" type="number" min="0" step="any" required>
+      </label>
+      <label>Receiver balance after
+        <input name="newbalanceDest" type="number" min="0" step="any" required>
+      </label>
+      <button type="submit" class="wide">Check transaction</button>
+    </form>
+
+    <section id="result" aria-live="polite" hidden>
+      <h2 id="verdict"></h2>
+      <p id="detail"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
